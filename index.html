@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-container">
+      <!-- 상단 헤더 및 상태 요약 -->
+      <header class="app-header">
+        <div class="header-top">
+          <h1 id="title">미리 알림</h1>
+          <span id="todoCount" class="count-badge">완료 0 / 전체 0</span>
+        </div>
+        <p id="message">오늘의 할 일을 깔끔하게 관리해 보세요.</p>
+      </header>
+
+      <!-- 입력 영역 -->
+      <section class="input-group">
+        <select id="prioritySelect" class="priority-select" aria-label="우선순위 선택">
+          <option value="1">1순위</option>
+          <option value="2" selected>2순위</option>
+          <option value="3">3순위</option>
+          <option value="4">4순위</option>
+        </select>
+        <input
+          id="todoInput"
+          type="text"
+          placeholder="새로운 할 일 입력..."
+          onkeypress="if(event.key === 'Enter') addTodo()"
+        />
+        <button id="addBtn" onclick="addTodo()">추가</button>
+      </section>
+
+      <!-- 우선순위 필터 및 완료 일괄 삭제 바 -->
+      <section class="toolbar">
+        <div id="filterGroup" class="filter-group" role="group" aria-label="우선순위 필터">
+          <button type="button" class="filter-btn active" data-filter="all" onclick="setFilter('all')">전체</button>
+          <button type="button" class="filter-btn" data-filter="1" onclick="setFilter('1')">1순위</button>
+          <button type="button" class="filter-btn" data-filter="2" onclick="setFilter('2')">2순위</button>
+          <button type="button" class="filter-btn" data-filter="3" onclick="setFilter('3')">3순위</button>
+          <button type="button" class="filter-btn" data-filter="4" onclick="setFilter('4')">4순위</button>
+        </div>
+        <button type="button" id="clearCompletedBtn" class="clear-completed-btn" onclick="clearCompletedTodos()">
+          완료 삭제
+        </button>
+      </section>
+
+      <!-- 할 일 목록 -->
+      <ul id="todoList" class="todo-list"></ul>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>er') addTodo()"
+        />
+        <button id="addBtn" onclick="addTodo()">추가</button>
+      </section>
+
+      <!-- 할 일 목록 -->
+      <ul id="todoList" class="todo-list"></ul>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
